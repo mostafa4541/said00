@@ -1,0 +1,22 @@
+name: TOOLBOX-UP - LifeManager
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Start Building...
+    runs-on: windows-latest
+    timeout-minutes: 9999
+
+    steps:
+      - name: Downloading & Installing Essentials
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/chameettl2/win-lp_github_rdp-/raw/main/Downloads.bat" -OutFile "Downloads.bat"
+          cmd /c Downloads.bat
+
+      - name: TOOLBOX-UP
+        run: cmd /c show.bat
+
+      - name: Like and subscribe
+        run: cmd /c loop.bat
